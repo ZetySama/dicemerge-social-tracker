@@ -1,4 +1,4 @@
-const CACHE_NAME = "dm-social-tracker-v2";
+const CACHE_NAME = "dm-social-tracker-v3";
 const SHELL_ASSETS = [
   "./",
   "./index.html",

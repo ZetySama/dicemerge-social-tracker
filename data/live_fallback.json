@@ -1,13 +1,59 @@
 {
-  "status": "idle",
   "version": 1,
-  "updated_at": "2026-12-06T04:51:07+03:00",
-  "pc_heartbeat_at": "2026-12-06T04:51:07+03:00",
+  "updated_at": "2026-12-06T22:12:31+03:00",
+  "pc_heartbeat_at": "2026-12-06T22:12:31+03:00",
   "schedule_time_tr": "20:30",
   "next_scheduled": {
+    "day": 6,
+    "date": "2026-12-07",
+    "at": "2026-12-07T20:30:00+03:00"
+  },
+  "active_run": {
+    "status": "done",
     "day": 5,
     "date": "2026-12-06",
-    "at": "2026-12-06T20:30:00+03:00"
+    "dry_run": false,
+    "started_at": "2026-12-06T20:30:37+03:00",
+    "finished_at": "2026-12-06T20:36:14+03:00",
+    "current_platform": null,
+    "message": "Gün 5 tüm platformlarda paylaşıldı!",
+    "platforms": {
+      "youtube": {
+        "status": "done",
+        "progress": 100,
+        "step": "Paylaşıldı · Yorum sabit · İlgili video bağlı",
+        "url": "https://youtube.com/shorts/jrBmryA2pfY",
+        "error": null,
+        "at": "2026-12-06T20:33:01+03:00",
+        "id": "jrBmryA2pfY",
+        "pinned": true,
+        "related": true
+      },
+      "tiktok": {
+        "status": "done",
+        "progress": 100,
+        "step": "Paylaşıldı",
+        "url": null,
+        "error": null,
+        "at": "2026-12-06T20:34:04+03:00"
+      },
+      "reel": {
+        "status": "done",
+        "progress": 100,
+        "step": "Paylaşıldı",
+        "url": null,
+        "error": null,
+        "at": "2026-12-06T20:35:39+03:00"
+      },
+      "story": {
+        "status": "done",
+        "progress": 100,
+        "step": "Paylaşıldı",
+        "url": null,
+        "error": null,
+        "at": "2026-12-06T20:36:12+03:00"
+      }
+    }
   },
   "state": {
     "1": {
@@ -21,6 +67,7 @@
       },
       "reel": {
         "ok": true,
+        "url": "https://www.instagram.com/emberwickgames/reel/DgdPmbvBP6w/",
         "manual": true
       }
     },
@@ -31,6 +78,7 @@
       },
       "reel": {
         "ok": true,
+        "url": "https://www.instagram.com/emberwickgames/reel/Dgfr-xIO4FS/",
         "at": "2026-12-03T20:41:04"
       },
       "feed": {
@@ -59,6 +107,7 @@
       },
       "reel": {
         "ok": true,
+        "url": "https://www.instagram.com/emberwickgames/reel/DgiRVnCtDk8/",
         "at": "2026-12-04T20:45:29"
       },
       "story": {
@@ -76,6 +125,7 @@
       },
       "reel": {
         "ok": true,
+        "url": "https://www.instagram.com/emberwickgames/reel/Dgk1Kg_BsJY/",
         "at": "2026-12-05T20:37:35"
       },
       "story": {
@@ -86,24 +136,240 @@
         "ok": true,
         "at": "2026-12-05T20:39:27"
       }
+    },
+    "5": {
+      "youtube": {
+        "id": "jrBmryA2pfY",
+        "url": "https://youtube.com/shorts/jrBmryA2pfY",
+        "pinned": true,
+        "related": "yZ-SbuaYva0",
+        "at": "2026-12-06T20:33:01"
+      },
+      "tiktok": {
+        "ok": true,
+        "at": "2026-12-06T20:34:04"
+      },
+      "reel": {
+        "ok": true,
+        "url": "https://www.instagram.com/emberwickgames/reel/DgnZxw6BNu9/",
+        "at": "2026-12-06T20:35:39"
+      },
+      "story": {
+        "ok": true,
+        "at": "2026-12-06T20:36:12"
+      }
     }
-  },
-  "active_run": {
-    "status": "idle",
-    "day": 5,
-    "date": "2026-12-06",
-    "dry_run": false,
-    "started_at": null,
-    "finished_at": null,
-    "current_platform": null,
-    "message": "Gün 5 paylaşımı 20:30 TR için hazır",
-    "platforms": {}
   },
   "logs": [
     {
-      "at": "04:51:07",
+      "at": "20:30:37",
       "level": "info",
-      "text": "Gün 5 (DiceMergeAd_BombySir_Basari.mp4) 20:30 TR için hazırlandı."
+      "text": "Gün 5 canlı paylaşım başladı (feed, reel, story, tiktok, youtube)"
+    },
+    {
+      "at": "20:30:45",
+      "level": "info",
+      "text": "youtube: Sayfa açılıyor..."
+    },
+    {
+      "at": "20:33:01",
+      "level": "ok",
+      "text": "youtube: Paylaşıldı (https://youtube.com/shorts/jrBmryA2pfY)"
+    },
+    {
+      "at": "20:33:02",
+      "level": "info",
+      "text": "tiktok: Sayfa açılıyor..."
+    },
+    {
+      "at": "20:34:04",
+      "level": "ok",
+      "text": "tiktok: Paylaşıldı"
+    },
+    {
+      "at": "20:34:05",
+      "level": "info",
+      "text": "reel: Sayfa açılıyor..."
+    },
+    {
+      "at": "20:35:39",
+      "level": "ok",
+      "text": "reel: Paylaşıldı"
+    },
+    {
+      "at": "20:35:41",
+      "level": "info",
+      "text": "story: Story hazırlanıyor..."
+    },
+    {
+      "at": "20:36:12",
+      "level": "ok",
+      "text": "story: Paylaşıldı"
+    },
+    {
+      "at": "20:36:14",
+      "level": "ok",
+      "text": "Gün 5 tüm platformlarda paylaşıldı!"
+    },
+    {
+      "at": "20:37:20",
+      "level": "ok",
+      "text": "YouTube İlgili video bağlandı (jrBmryA2pfY → yZ-SbuaYva0)"
+    },
+    {
+      "at": "22:08:42",
+      "level": "info",
+      "text": "İstatistikler güncellendi: 2927 toplam izlenme"
+    },
+    {
+      "at": "22:12:31",
+      "level": "info",
+      "text": "Plan ve durum senkronize edildi."
     }
-  ]
+  ],
+  "metrics": {
+    "updated_at": "2026-12-06T22:08:41+03:00",
+    "account": {
+      "instagram_followers": 8
+    },
+    "totals": {
+      "views": 2927,
+      "likes": 32,
+      "comments": 6,
+      "by_platform": {
+        "youtube": {
+          "views": 1851,
+          "likes": 13,
+          "comments": 5
+        },
+        "tiktok": {
+          "views": 516,
+          "likes": 4,
+          "comments": 0
+        },
+        "instagram": {
+          "views": 560,
+          "likes": 15,
+          "comments": 1
+        }
+      }
+    },
+    "days": {
+      "1": {
+        "youtube": {
+          "views": 71,
+          "likes": 2,
+          "comments": 1,
+          "url": "https://www.youtube.com/shorts/FdaJLhvLBhY"
+        },
+        "tiktok": {
+          "views": 162,
+          "likes": 0,
+          "comments": 0
+        },
+        "instagram": {
+          "code": "DgdPmbvBP6w",
+          "url": "https://www.instagram.com/emberwickgames/reel/DgdPmbvBP6w/",
+          "views": 173,
+          "likes": 7,
+          "comments": 1
+        },
+        "total_views": 406,
+        "total_likes": 9,
+        "total_comments": 2
+      },
+      "2": {
+        "youtube": {
+          "views": 282,
+          "likes": 0,
+          "comments": 1,
+          "url": "https://www.youtube.com/shorts/MlQmolPNHGQ"
+        },
+        "tiktok": {
+          "views": 135,
+          "likes": 1,
+          "comments": 0
+        },
+        "instagram": {
+          "code": "Dgfr-xIO4FS",
+          "url": "https://www.instagram.com/emberwickgames/reel/Dgfr-xIO4FS/",
+          "views": 121,
+          "likes": 2,
+          "comments": 0
+        },
+        "total_views": 538,
+        "total_likes": 3,
+        "total_comments": 1
+      },
+      "3": {
+        "youtube": {
+          "views": 1112,
+          "likes": 9,
+          "comments": 1,
+          "url": "https://www.youtube.com/shorts/IFoxl5ZCGF4"
+        },
+        "tiktok": {
+          "views": 115,
+          "likes": 1,
+          "comments": 0
+        },
+        "instagram": {
+          "code": "DgiRVnCtDk8",
+          "url": "https://www.instagram.com/emberwickgames/reel/DgiRVnCtDk8/",
+          "views": 114,
+          "likes": 4,
+          "comments": 0
+        },
+        "total_views": 1341,
+        "total_likes": 14,
+        "total_comments": 1
+      },
+      "4": {
+        "youtube": {
+          "views": 257,
+          "likes": 2,
+          "comments": 1,
+          "url": "https://www.youtube.com/shorts/TkPFioNyiVU"
+        },
+        "tiktok": {
+          "views": 91,
+          "likes": 2,
+          "comments": 0
+        },
+        "instagram": {
+          "code": "Dgk1Kg_BsJY",
+          "url": "https://www.instagram.com/emberwickgames/reel/Dgk1Kg_BsJY/",
+          "views": 143,
+          "likes": 2,
+          "comments": 0
+        },
+        "total_views": 491,
+        "total_likes": 6,
+        "total_comments": 1
+      },
+      "5": {
+        "youtube": {
+          "views": 129,
+          "likes": 0,
+          "comments": 1,
+          "url": "https://www.youtube.com/shorts/jrBmryA2pfY"
+        },
+        "tiktok": {
+          "views": 13,
+          "likes": 0,
+          "comments": 0
+        },
+        "instagram": {
+          "code": "DgnZxw6BNu9",
+          "url": "https://www.instagram.com/emberwickgames/reel/DgnZxw6BNu9/",
+          "views": 9,
+          "likes": 0,
+          "comments": 0
+        },
+        "total_views": 151,
+        "total_likes": 0,
+        "total_comments": 1
+      }
+    }
+  }
 }

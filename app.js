@@ -6,6 +6,8 @@
   let live = null;
   let selectedDay = null;
   let activeTab = "youtube";
+  let activeView = "tracker"; // "tracker" | "stats"
+  let statsSort = "views";    // "views" | "day"
   let lastEtag = null;
   let pollTimer = null;
   let deferredInstall = null;
@@ -19,10 +21,7 @@
 
   function todayTRIso() {
     const d = nowTRDate();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
-    return `${y}-${m}-${day}`;
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }
 
   function formatShortDate(iso) {
@@ -32,15 +31,24 @@
 
   function formatDuration(sec) {
     const s = Math.round(sec || 0);
-    const m = Math.floor(s / 60);
-    const r = s % 60;
-    return `${m}:${String(r).padStart(2, "0")}`;
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   }
 
   function formatTimeHM(iso) {
     if (!iso) return "";
     const m = String(iso).match(/T(\d{2}:\d{2})/);
     return m ? m[1] : "";
+  }
+
+  function fmtNum(n) {
+    return Number(n || 0).toLocaleString("tr-TR");
+  }
+
+  function fmtCompact(n) {
+    const v = Number(n || 0);
+    if (v >= 1_000_000) return `${(v / 1_000_000).toFixed(1).replace(".", ",")}M`;
+    if (v >= 10_000) return `${(v / 1_000).toFixed(1).replace(".", ",")}B`;
+    return v.toLocaleString("tr-TR");
   }
 
   function timeAgoTR(iso) {
@@ -58,6 +66,14 @@
     el.classList.remove("hidden");
     clearTimeout(showToast._t);
     showToast._t = setTimeout(() => el.classList.add("hidden"), 2000);
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function getDayMetrics(dayNum) {
+    return (live && live.metrics && live.metrics.days && live.metrics.days[String(dayNum)]) || null;
   }
 
   function getDayStatusMap(dayObj) {
@@ -128,6 +144,31 @@
     return { map, done, total, running, failed, overall };
   }
 
+  function renderMetricPills(elId, mObj) {
+    const el = $(elId);
+    if (!mObj) {
+      el.classList.add("hidden");
+      el.innerHTML = "";
+      return;
+    }
+    el.classList.remove("hidden");
+    el.innerHTML = `
+      <span class="metric-pill">👁 ${fmtNum(mObj.views)}</span>
+      <span class="metric-pill soft">♥ ${fmtNum(mObj.likes)}</span>
+      <span class="metric-pill soft">💬 ${fmtNum(mObj.comments)}</span>
+    `;
+  }
+
+  function setView(viewName) {
+    activeView = viewName;
+    $("view-tracker").classList.toggle("hidden", viewName !== "tracker");
+    $("view-stats").classList.toggle("hidden", viewName !== "stats");
+    document.querySelectorAll(".main-nav-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.view === viewName);
+    });
+    if (viewName === "stats") renderStatsView();
+  }
+
   function renderHeaderStatus() {
     const badge = $("pcBadge");
     const txt = $("pcBadgeText");
@@ -147,6 +188,16 @@
       }
     } else {
       txt.textContent = "Çevrimdışı";
+    }
+
+    // Total views badge on "İzlenmeler" nav button
+    const totViews = live && live.metrics && live.metrics.totals && live.metrics.totals.views;
+    const nvb = $("navViewsBadge");
+    if (totViews > 0) {
+      nvb.textContent = fmtCompact(totViews);
+      nvb.classList.remove("hidden");
+    } else {
+      nvb.classList.add("hidden");
     }
 
     // Live banner
@@ -220,6 +271,7 @@
   function renderHeroAndPlatforms() {
     const d = plan.days.find((x) => x.day === selectedDay) || plan.days[0];
     const sum = summarizeDay(d);
+    const dm = getDayMetrics(d.day);
     const todayIso = todayTRIso();
     const isToday = d.date === todayIso;
 
@@ -238,19 +290,24 @@
     $("heroSize").textContent = `${d.size_mb || 0} MB`;
     $("heroTitle").textContent = (d.youtube && d.youtube.title) || d.video_name || `Gün ${d.day}`;
     $("heroFile").textContent = d.video_name || "";
-    $("dayRatio").textContent = `${sum.done}/${sum.total}`;
+
+    if (dm && dm.total_views > 0) {
+      $("dayRatio").textContent = fmtCompact(dm.total_views);
+      $("dayRatioSub").textContent = `izlenme · ${sum.done}/${sum.total}`;
+    } else {
+      $("dayRatio").textContent = `${sum.done}/${sum.total}`;
+      $("dayRatioSub").textContent = "tamamlandı";
+    }
 
     $("thumbCard").onclick = () => openLightbox(
       d.video_thumb,
       `Gün ${d.day} (${formatShortDate(d.date)}) · ${d.video_name}\n${(d.youtube && d.youtube.title) || ""}`
     );
 
-    // 1. Instagram aggregate row (Reels + Story + Feed/Carousel)
+    // 1. Instagram row
     const igKeys = ["reel", "story", "feed"].filter((k) => sum.map[k]);
     const igRecs = igKeys.map((k) => ({ key: k, ...sum.map[k] }));
-    const igPct = igRecs.length
-      ? Math.round(igRecs.reduce((acc, r) => acc + r.progress, 0) / igRecs.length)
-      : 0;
+    const igPct = igRecs.length ? Math.round(igRecs.reduce((acc, r) => acc + r.progress, 0) / igRecs.length) : 0;
     const igDoneCount = igRecs.filter((r) => r.status === "done").length;
     const igRunning = igRecs.find((r) => r.status === "running");
     const igFailed = igRecs.find((r) => r.status === "failed");
@@ -282,12 +339,23 @@
       $("ig-sub").textContent = igRecs[0] ? igRecs[0].step : "Plan yok";
     }
 
-    const igLabels = { reel: "Reels", story: "Story", feed: (d.instagram_feed && d.instagram_feed.is_carousel) ? `Carousel (${d.instagram_feed.thumbs.length})` : "Feed Post" };
-    $("ig-chips").innerHTML = igRecs.map((r) => {
+    renderMetricPills("ig-metrics", dm && dm.instagram);
+
+    const igLabels = {
+      reel: "Reels",
+      story: "Story",
+      feed: (d.instagram_feed && d.instagram_feed.is_carousel) ? `Carousel (${d.instagram_feed.thumbs.length})` : "Feed Post"
+    };
+    const igChipsHtml = igRecs.map((r) => {
       const cls = r.status === "done" ? "ok" : r.status === "running" ? "run" : r.status === "failed" ? "err" : "";
       const icon = r.status === "done" ? "✓" : r.status === "running" ? "●" : r.status === "failed" ? "!" : "○";
       return `<span class="chip ${cls}">${icon} ${igLabels[r.key]}</span>`;
-    }).join("");
+    });
+    const igUrl = (dm && dm.instagram && dm.instagram.url) || (sum.map.reel && sum.map.reel.url);
+    if (igUrl) {
+      igChipsHtml.push(`<a class="chip link" href="${igUrl}" target="_blank" rel="noopener">Reels'i Aç ↗</a>`);
+    }
+    $("ig-chips").innerHTML = igChipsHtml.join("");
 
     const igErr = $("ig-error");
     if (igFailed && igFailed.error) {
@@ -298,12 +366,13 @@
     }
 
     // 2. TikTok row
-    const tt = sum.map.tiktok;
-    renderSimplePlatform("tt", tt, "tt-fill");
+    renderSimplePlatform("tt", sum.map.tiktok, "tt-fill");
+    renderMetricPills("tt-metrics", dm && dm.tiktok);
 
     // 3. YouTube Shorts row
     const yt = sum.map.youtube;
     renderSimplePlatform("yt", yt, "yt-fill");
+    renderMetricPills("yt-metrics", dm && dm.youtube);
     const ytChips = [];
     if (yt) {
       ytChips.push(`<span class="chip ${yt.status === "done" ? "ok" : yt.status === "running" ? "run" : yt.status === "failed" ? "err" : ""}">${yt.status === "done" ? "✓" : "○"} Short</span>`);
@@ -365,6 +434,7 @@
     if (!plan) return;
     const d = plan.days.find((x) => x.day === selectedDay) || plan.days[0];
     const sum = summarizeDay(d);
+    const dm = getDayMetrics(d.day);
     const box = $("countdownBox");
     const label = $("countdownLabel");
     const val = $("countdownValue");
@@ -378,8 +448,13 @@
     }
     if (sum.overall === "done") {
       box.classList.add("done");
-      label.textContent = `GÜN ${d.day} (${formatShortDate(d.date).toUpperCase()})`;
-      val.textContent = "Tümü Paylaşıldı ✓";
+      if (dm) {
+        label.textContent = `GÜN ${d.day} · TOPLAM ETKİLEŞİM`;
+        val.textContent = `♥ ${fmtNum(dm.total_likes)} · 💬 ${fmtNum(dm.total_comments)} ✓`;
+      } else {
+        label.textContent = `GÜN ${d.day} (${formatShortDate(d.date).toUpperCase()})`;
+        val.textContent = "Tümü Paylaşıldı ✓";
+      }
       return;
     }
     if (sum.overall === "error") {
@@ -408,6 +483,123 @@
     const mm = String(mins).padStart(2, "0");
     const ss = String(secs).padStart(2, "0");
     val.textContent = days > 0 ? `${days}g ${hh}:${mm}:${ss}` : `${hh}:${mm}:${ss}`;
+  }
+
+  function renderStatsView() {
+    const m = live && live.metrics;
+    if (!m || !m.totals) {
+      $("statTotalViews").textContent = "—";
+      $("leaderboardList").innerHTML = `<div class="empty-note">Henüz istatistik çekilmedi. PC'den otomatik senkron bekleniyor.</div>`;
+      return;
+    }
+    const tot = m.totals;
+    $("statTotalViews").textContent = fmtNum(tot.views);
+    $("statTotalLikes").textContent = fmtNum(tot.likes);
+    $("statTotalComments").textContent = fmtNum(tot.comments);
+    const eng = tot.views > 0 ? (((tot.likes + tot.comments) / tot.views) * 100).toFixed(1).replace(".", ",") : "0";
+    $("statEngRate").textContent = `%${eng}`;
+    $("statUpdatedAt").textContent = m.updated_at ? `Son ölçüm: ${timeAgoTR(m.updated_at)}` : "Son ölçüm";
+
+    const igFol = m.account && m.account.instagram_followers;
+    const fp = $("statFollowersPill");
+    if (igFol != null) {
+      fp.textContent = `IG · ${fmtNum(igFol)} takipçi`;
+      fp.classList.remove("hidden");
+    } else {
+      fp.classList.add("hidden");
+    }
+
+    // Platform breakdown
+    const bp = tot.by_platform || {};
+    const ytV = (bp.youtube && bp.youtube.views) || 0;
+    const igV = (bp.instagram && bp.instagram.views) || 0;
+    const ttV = (bp.tiktok && bp.tiktok.views) || 0;
+    const sumV = Math.max(1, ytV + igV + ttV);
+    const ytPct = Math.round((ytV / sumV) * 100);
+    const igPct = Math.round((igV / sumV) * 100);
+    const ttPct = Math.max(0, 100 - ytPct - igPct);
+
+    $("sb-yt").style.width = `${ytPct}%`;
+    $("sb-ig").style.width = `${igPct}%`;
+    $("sb-tt").style.width = `${ttPct}%`;
+
+    const rows = [
+      { name: "YouTube Shorts", color: "#ff3d54", pct: ytPct, data: bp.youtube || {} },
+      { name: "Instagram Reels", color: "#dd2a7b", pct: igPct, data: bp.instagram || {} },
+      { name: "TikTok", color: "#25f4ee", pct: ttPct, data: bp.tiktok || {} },
+    ];
+    $("platformBreakdown").innerHTML = rows.map((r) => `
+      <div class="pb-row">
+        <div class="pb-left">
+          <span class="pb-dot" style="background:${r.color}"></span>
+          <div>
+            <div class="pb-name">${r.name}</div>
+            <div class="pb-pct">Pay: %${r.pct}</div>
+          </div>
+        </div>
+        <div class="pb-right">
+          <span class="pb-views">👁 ${fmtNum(r.data.views)}</span>
+          <span class="pb-eng">♥ ${fmtNum(r.data.likes)} · 💬 ${fmtNum(r.data.comments)}</span>
+        </div>
+      </div>
+    `).join("");
+
+    // Leaderboard of posted days
+    const items = [];
+    for (const d of plan.days) {
+      const dm = getDayMetrics(d.day);
+      if (!dm) continue;
+      items.push({ dayObj: d, dm });
+    }
+    if (!items.length) {
+      $("leaderboardList").innerHTML = `<div class="empty-note">Henüz paylaşılan video metrikleri yok.</div>`;
+      return;
+    }
+
+    const maxViews = Math.max(1, ...items.map((x) => x.dm.total_views || 0));
+    const bestDayNum = items.slice().sort((a, b) => (b.dm.total_views || 0) - (a.dm.total_views || 0))[0].dayObj.day;
+
+    if (statsSort === "views") {
+      items.sort((a, b) => (b.dm.total_views || 0) - (a.dm.total_views || 0));
+    } else {
+      items.sort((a, b) => b.dayObj.day - a.dayObj.day);
+    }
+
+    const list = $("leaderboardList");
+    list.innerHTML = "";
+    items.forEach(({ dayObj, dm }, idx) => {
+      const isBest = dayObj.day === bestDayNum;
+      const pct = Math.max(4, Math.round(((dm.total_views || 0) / maxViews) * 100));
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = `lb-card${isBest ? " top1" : ""}`;
+      card.innerHTML = `
+        <div class="lb-thumb-wrap">
+          <img src="${dayObj.video_thumb || ""}" alt="Gün ${dayObj.day}" />
+          <span class="lb-rank">${statsSort === "views" ? (idx === 0 ? "🏆 #1" : `#${idx + 1}`) : `G${dayObj.day}`}</span>
+        </div>
+        <div class="lb-body">
+          <div class="lb-top">
+            <span class="lb-day">GÜN ${dayObj.day} · ${formatShortDate(dayObj.date).toUpperCase()}${isBest ? " · EN İYİ" : ""}</span>
+            <span class="lb-total">👁 ${fmtNum(dm.total_views)}</span>
+          </div>
+          <div class="lb-title">${escapeHtml((dayObj.youtube && dayObj.youtube.title) || dayObj.video_name || "")}</div>
+          <div class="lb-bar-track"><div class="lb-bar-fill" style="width:${pct}%"></div></div>
+          <div class="lb-plats">
+            ${dm.youtube ? `<span class="lb-chip yt">YT ${fmtNum(dm.youtube.views)}</span>` : ""}
+            ${dm.instagram ? `<span class="lb-chip ig">IG ${fmtNum(dm.instagram.views)}</span>` : ""}
+            ${dm.tiktok ? `<span class="lb-chip tt">TT ${fmtNum(dm.tiktok.views)}</span>` : ""}
+            <span class="lb-chip">♥ ${fmtNum(dm.total_likes)} · 💬 ${fmtNum(dm.total_comments)}</span>
+          </div>
+        </div>
+      `;
+      card.addEventListener("click", () => {
+        selectedDay = dayObj.day;
+        setView("tracker");
+        renderAll();
+      });
+      list.appendChild(card);
+    });
   }
 
   function makeCopyBlock(label, text) {
@@ -512,10 +704,6 @@
     `).join("");
   }
 
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
-  }
-
   function openLightbox(src, caption) {
     if (!src) return;
     $("lightboxImg").src = src;
@@ -533,6 +721,7 @@
     renderDayStrip();
     renderHeroAndPlatforms();
     renderLogs();
+    if (activeView === "stats") renderStatsView();
   }
 
   async function fetchLive(manual = false) {
@@ -553,7 +742,7 @@
           live = JSON.parse(content);
           renderAll();
         }
-        if (manual) showToast("Durum güncellendi ✓");
+        if (manual) showToast("Durum & izlenmeler güncellendi ✓");
       }
     } catch {
       if (manual) showToast("Bağlantı hatası");
@@ -589,10 +778,25 @@
       if (!deferredInstall) return;
       deferredInstall.prompt();
       const choice = await deferredInstall.userChoice;
-      if (choice.outcome === "accepted") {
-        $("installBanner").classList.add("hidden");
-      }
+      if (choice.outcome === "accepted") $("installBanner").classList.add("hidden");
       deferredInstall = null;
+    });
+
+    document.querySelectorAll(".main-nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setView(btn.dataset.view));
+    });
+
+    $("sortViewsBtn").addEventListener("click", () => {
+      statsSort = "views";
+      $("sortViewsBtn").classList.add("active");
+      $("sortDayBtn").classList.remove("active");
+      renderStatsView();
+    });
+    $("sortDayBtn").addEventListener("click", () => {
+      statsSort = "day";
+      $("sortDayBtn").classList.add("active");
+      $("sortViewsBtn").classList.remove("active");
+      renderStatsView();
     });
 
     $("refreshBtn").addEventListener("click", () => fetchLive(true));
@@ -626,7 +830,6 @@
     selectedDay = todayEntry ? todayEntry.day : plan.days[0].day;
 
     renderAll();
-    // Scroll active day chip into center
     setTimeout(() => {
       const activeChip = document.querySelector(".day-chip.active");
       if (activeChip) activeChip.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });

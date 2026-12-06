@@ -24,7 +24,7 @@
         <img src="icons/icon-192.png" alt="Dice Merge" class="brand-icon" />
         <div>
           <div class="brand-title">Dice Merge</div>
-          <div class="brand-sub">14 Günlük Yayın Takibi</div>
+          <div class="brand-sub">Yayın &amp; İzlenme Takibi</div>
         </div>
       </div>
       <div class="topbar-actions">
@@ -40,6 +40,17 @@
         </button>
       </div>
     </header>
+
+    <!-- Primary View Switcher -->
+    <nav class="main-nav" role="tablist" aria-label="Ana sekmeler">
+      <button id="navTracker" class="main-nav-btn active" type="button" data-view="tracker">
+        <span>Yayın Takip</span>
+      </button>
+      <button id="navStats" class="main-nav-btn" type="button" data-view="stats">
+        <span>İzlenmeler</span>
+        <span id="navViewsBadge" class="nav-pill hidden">0</span>
+      </button>
+    </nav>
 
     <!-- Install PWA Banner (shown on Android Chrome when installable) -->
     <div id="installBanner" class="install-banner hidden">
@@ -60,144 +71,212 @@
       <span id="liveBannerPct" class="mono-pill">%0</span>
     </div>
 
-    <!-- Day Switcher Strip -->
-    <section class="day-strip-wrap">
-      <div class="day-strip-head">
-        <span id="overallSummary" class="muted-label">4 / 14 gün tamamlandı</span>
-        <button id="goTodayBtn" class="link-btn hidden">Bugüne Dön</button>
-      </div>
-      <div id="dayStrip" class="day-strip" role="tablist" aria-label="14 günlük takvim"></div>
-    </section>
-
-    <!-- Hero Card: Centered 9:16 Video Thumbnail + Countdown (matches sketch!) -->
-    <section class="hero-card">
-      <div class="hero-top-row">
-        <span id="heroDayPill" class="day-pill">GÜN 5 · 6 ARA</span>
-        <span id="heroStatusBadge" class="status-badge pending">BEKLİYOR</span>
-      </div>
-
-      <div class="thumb-stage">
-        <button id="thumbCard" class="thumb-frame" type="button" aria-label="Video önizleme detayları">
-          <img id="heroThumb" src="" alt="Günün videosu" />
-          <div class="thumb-scrim"></div>
-          <div class="thumb-meta-top">
-            <span id="heroDuration" class="glass-chip">0:26</span>
-            <span id="heroSize" class="glass-chip">23.1 MB</span>
-          </div>
-          <div class="thumb-meta-bottom">
-            <div id="heroTitle" class="hero-video-title">Yükleniyor...</div>
-            <div id="heroFile" class="hero-video-file">...</div>
-          </div>
-        </button>
-      </div>
-
-      <!-- Countdown & Schedule Box -->
-      <div id="countdownBox" class="countdown-box">
-        <div class="countdown-left">
-          <span id="countdownLabel" class="countdown-label">PAYLAŞIMA KALAN SÜRE · 20:30 TR</span>
-          <div id="countdownValue" class="countdown-value">--:--:--</div>
+    <!-- ==================== VIEW 1: DAILY TRACKER ==================== -->
+    <div id="view-tracker" class="view-stack">
+      <!-- Day Switcher Strip -->
+      <section class="day-strip-wrap">
+        <div class="day-strip-head">
+          <span id="overallSummary" class="muted-label">4 / 14 gün tamamlandı</span>
+          <button id="goTodayBtn" class="link-btn hidden">Bugüne Dön</button>
         </div>
-        <div class="countdown-right">
-          <div id="dayRatio" class="ratio-big">0/4</div>
-          <div class="ratio-sub">tamamlandı</div>
-        </div>
-      </div>
-    </section>
+        <div id="dayStrip" class="day-strip" role="tablist" aria-label="14 günlük takvim"></div>
+      </section>
 
-    <!-- 3 Platform Status & Progress Bars (Instagram, TikTok, YouTube Shorts) -->
-    <section class="platforms-card" aria-label="Platform durumları">
-      <!-- Instagram -->
-      <div id="row-instagram" class="plat-row">
-        <div class="plat-icon ig-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
-            <circle cx="12" cy="12" r="4.3" />
-            <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
-          </svg>
+      <!-- Hero Card: Centered 9:16 Video Thumbnail + Countdown -->
+      <section class="hero-card">
+        <div class="hero-top-row">
+          <span id="heroDayPill" class="day-pill">GÜN 5 · 6 ARA</span>
+          <span id="heroStatusBadge" class="status-badge pending">BEKLİYOR</span>
         </div>
-        <div class="plat-body">
-          <div class="plat-head">
-            <span class="plat-name">Instagram</span>
-            <span id="ig-state" class="plat-state">Bekliyor</span>
+
+        <div class="thumb-stage">
+          <button id="thumbCard" class="thumb-frame" type="button" aria-label="Video önizleme detayları">
+            <img id="heroThumb" src="" alt="Günün videosu" />
+            <div class="thumb-scrim"></div>
+            <div class="thumb-meta-top">
+              <span id="heroDuration" class="glass-chip">0:26</span>
+              <span id="heroSize" class="glass-chip">23.1 MB</span>
+            </div>
+            <div class="thumb-meta-bottom">
+              <div id="heroTitle" class="hero-video-title">Yükleniyor...</div>
+              <div id="heroFile" class="hero-video-file">...</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Countdown & Status / Day Views Box -->
+        <div id="countdownBox" class="countdown-box">
+          <div class="countdown-left">
+            <span id="countdownLabel" class="countdown-label">PAYLAŞIMA KALAN SÜRE · 20:30 TR</span>
+            <div id="countdownValue" class="countdown-value">--:--:--</div>
           </div>
-          <div class="progress-track">
-            <div id="ig-bar" class="progress-fill ig-fill" style="width: 0%"></div>
+          <div class="countdown-right">
+            <div id="dayRatio" class="ratio-big">0/4</div>
+            <div id="dayRatioSub" class="ratio-sub">tamamlandı</div>
           </div>
-          <div id="ig-sub" class="plat-sub">Reels + Story</div>
-          <div id="ig-chips" class="sub-chips"></div>
-          <div id="ig-error" class="plat-error hidden"></div>
         </div>
-      </div>
+      </section>
 
-      <!-- TikTok -->
-      <div id="row-tiktok" class="plat-row">
-        <div class="plat-icon tt-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" />
-          </svg>
-        </div>
-        <div class="plat-body">
-          <div class="plat-head">
-            <span class="plat-name">TikTok</span>
-            <span id="tt-state" class="plat-state">Bekliyor</span>
+      <!-- 3 Platform Status, Progress Bars & Live Metrics -->
+      <section class="platforms-card" aria-label="Platform durumları">
+        <!-- Instagram -->
+        <div id="row-instagram" class="plat-row">
+          <div class="plat-icon ig-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+              <circle cx="12" cy="12" r="4.3" />
+              <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+            </svg>
           </div>
-          <div class="progress-track">
-            <div id="tt-bar" class="progress-fill tt-fill" style="width: 0%"></div>
+          <div class="plat-body">
+            <div class="plat-head">
+              <span class="plat-name">Instagram</span>
+              <span id="ig-state" class="plat-state">Bekliyor</span>
+            </div>
+            <div class="progress-track">
+              <div id="ig-bar" class="progress-fill ig-fill" style="width: 0%"></div>
+            </div>
+            <div id="ig-sub" class="plat-sub">Reels + Story</div>
+            <div id="ig-metrics" class="metric-row hidden"></div>
+            <div id="ig-chips" class="sub-chips"></div>
+            <div id="ig-error" class="plat-error hidden"></div>
           </div>
-          <div id="tt-sub" class="plat-sub">20:30 TR bekleniyor</div>
-          <div id="tt-error" class="plat-error hidden"></div>
         </div>
-      </div>
 
-      <!-- YouTube Shorts -->
-      <div id="row-youtube" class="plat-row">
-        <div class="plat-icon yt-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
-          </svg>
-        </div>
-        <div class="plat-body">
-          <div class="plat-head">
-            <span class="plat-name">YouTube Shorts</span>
-            <span id="yt-state" class="plat-state">Bekliyor</span>
+        <!-- TikTok -->
+        <div id="row-tiktok" class="plat-row">
+          <div class="plat-icon tt-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" />
+            </svg>
           </div>
-          <div class="progress-track">
-            <div id="yt-bar" class="progress-fill yt-fill" style="width: 0%"></div>
+          <div class="plat-body">
+            <div class="plat-head">
+              <span class="plat-name">TikTok</span>
+              <span id="tt-state" class="plat-state">Bekliyor</span>
+            </div>
+            <div class="progress-track">
+              <div id="tt-bar" class="progress-fill tt-fill" style="width: 0%"></div>
+            </div>
+            <div id="tt-sub" class="plat-sub">20:30 TR bekleniyor</div>
+            <div id="tt-metrics" class="metric-row hidden"></div>
+            <div id="tt-error" class="plat-error hidden"></div>
           </div>
-          <div id="yt-sub" class="plat-sub">20:30 TR bekleniyor</div>
-          <div id="yt-chips" class="sub-chips"></div>
-          <div id="yt-error" class="plat-error hidden"></div>
         </div>
-      </div>
-    </section>
 
-    <!-- Day Content Preview Tabs (Captions, Story Image, Feed/Carousel) -->
-    <section class="panel-card">
-      <div class="panel-header">
-        <h2>Bu Gün Neler Paylaşılacak?</h2>
-        <span id="dayHeaderNote" class="panel-note"></span>
-      </div>
+        <!-- YouTube Shorts -->
+        <div id="row-youtube" class="plat-row">
+          <div class="plat-icon yt-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+            </svg>
+          </div>
+          <div class="plat-body">
+            <div class="plat-head">
+              <span class="plat-name">YouTube Shorts</span>
+              <span id="yt-state" class="plat-state">Bekliyor</span>
+            </div>
+            <div class="progress-track">
+              <div id="yt-bar" class="progress-fill yt-fill" style="width: 0%"></div>
+            </div>
+            <div id="yt-sub" class="plat-sub">20:30 TR bekleniyor</div>
+            <div id="yt-metrics" class="metric-row hidden"></div>
+            <div id="yt-chips" class="sub-chips"></div>
+            <div id="yt-error" class="plat-error hidden"></div>
+          </div>
+        </div>
+      </section>
 
-      <div class="seg-tabs" role="tablist">
-        <button class="seg-tab active" data-tab="youtube" type="button">YouTube</button>
-        <button class="seg-tab" data-tab="tiktok" type="button">TikTok</button>
-        <button class="seg-tab" data-tab="reel" type="button">IG Reels</button>
-        <button class="seg-tab" data-tab="extra" id="extraTabBtn" type="button">Story / Feed</button>
-      </div>
+      <!-- Day Content Preview Tabs -->
+      <section class="panel-card">
+        <div class="panel-header">
+          <h2>Bu Gün Neler Paylaşılacak?</h2>
+          <span id="dayHeaderNote" class="panel-note"></span>
+        </div>
 
-      <div id="tabContent" class="tab-content"></div>
-    </section>
+        <div class="seg-tabs" role="tablist">
+          <button class="seg-tab active" data-tab="youtube" type="button">YouTube</button>
+          <button class="seg-tab" data-tab="tiktok" type="button">TikTok</button>
+          <button class="seg-tab" data-tab="reel" type="button">IG Reels</button>
+          <button class="seg-tab" data-tab="extra" id="extraTabBtn" type="button">Story / Feed</button>
+        </div>
 
-    <!-- Live PC Activity Log -->
-    <section class="panel-card">
-      <div class="panel-header">
-        <h2>Canlı İşlem Günlüğü</h2>
-        <span id="lastSyncText" class="panel-note">Henüz senkron yok</span>
-      </div>
-      <div id="logList" class="log-list">
-        <div class="empty-note">Bilgisayardan işlem kaydı bekleniyor...</div>
-      </div>
-    </section>
+        <div id="tabContent" class="tab-content"></div>
+      </section>
+
+      <!-- Live PC Activity Log -->
+      <section class="panel-card">
+        <div class="panel-header">
+          <h2>Canlı İşlem Günlüğü</h2>
+          <span id="lastSyncText" class="panel-note">Henüz senkron yok</span>
+        </div>
+        <div id="logList" class="log-list">
+          <div class="empty-note">Bilgisayardan işlem kaydı bekleniyor...</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW 2: ANALYTICS & VIEWS ==================== -->
+    <div id="view-stats" class="view-stack hidden">
+      <!-- Total KPI Card -->
+      <section class="kpi-hero-card">
+        <div class="kpi-top">
+          <div>
+            <div class="kpi-label">TOPLAM İZLENME (3 PLATFORM)</div>
+            <div id="statTotalViews" class="kpi-big">0</div>
+          </div>
+          <div id="statFollowersPill" class="followers-pill hidden">IG: 0 takipçi</div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-tile">
+            <span class="kpi-tile-val" id="statTotalLikes">0</span>
+            <span class="kpi-tile-lbl">Beğeni</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-tile-val" id="statTotalComments">0</span>
+            <span class="kpi-tile-lbl">Yorum</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-tile-val" id="statEngRate">%0</span>
+            <span class="kpi-tile-lbl">Etkileşim</span>
+          </div>
+        </div>
+
+        <div class="kpi-meta">
+          <span id="statUpdatedAt">Son ölçüm bekleniyor...</span>
+          <span>Otomatik · 30 dk</span>
+        </div>
+      </section>
+
+      <!-- Platform Breakdown Card -->
+      <section class="panel-card">
+        <div class="panel-header">
+          <h2>Platform Dağılımı</h2>
+          <span class="panel-note">İzlenme &amp; Etkileşim</span>
+        </div>
+        <div class="stacked-bar">
+          <div id="sb-yt" class="sb-seg sb-yt" style="width: 34%"></div>
+          <div id="sb-ig" class="sb-seg sb-ig" style="width: 33%"></div>
+          <div id="sb-tt" class="sb-seg sb-tt" style="width: 33%"></div>
+        </div>
+        <div id="platformBreakdown" class="plat-breakdown"></div>
+      </section>
+
+      <!-- Video Performance Leaderboard -->
+      <section class="panel-card">
+        <div class="panel-header">
+          <h2>Video Performansı</h2>
+          <div class="sort-pills">
+            <button id="sortViewsBtn" class="sort-pill active" type="button">En Çok İzlenen</button>
+            <button id="sortDayBtn" class="sort-pill" type="button">Gün Sırası</button>
+          </div>
+        </div>
+        <div id="leaderboardList" class="leaderboard-list">
+          <div class="empty-note">Henüz istatistik verisi yok.</div>
+        </div>
+      </section>
+    </div>
 
     <!-- Campaign Footer Progress -->
     <footer class="campaign-footer">
@@ -215,7 +294,7 @@
     </footer>
   </div>
 
-  <!-- Lightbox Modal for Thumbnails / Story / Feed -->
+  <!-- Lightbox Modal -->
   <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
     <div class="lightbox-backdrop"></div>
     <div class="lightbox-card">
