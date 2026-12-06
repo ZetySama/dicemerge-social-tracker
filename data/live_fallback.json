@@ -1,0 +1,109 @@
+{
+  "status": "idle",
+  "version": 1,
+  "updated_at": "2026-12-06T04:51:07+03:00",
+  "pc_heartbeat_at": "2026-12-06T04:51:07+03:00",
+  "schedule_time_tr": "20:30",
+  "next_scheduled": {
+    "day": 5,
+    "date": "2026-12-06",
+    "at": "2026-12-06T20:30:00+03:00"
+  },
+  "state": {
+    "1": {
+      "youtube": {
+        "id": "FdaJLhvLBhY",
+        "manual": true
+      },
+      "tiktok": {
+        "ok": true,
+        "manual": true
+      },
+      "reel": {
+        "ok": true,
+        "manual": true
+      }
+    },
+    "2": {
+      "tiktok": {
+        "ok": true,
+        "at": "2026-12-03T20:40:13"
+      },
+      "reel": {
+        "ok": true,
+        "at": "2026-12-03T20:41:04"
+      },
+      "feed": {
+        "ok": true,
+        "at": "2026-12-03T20:41:43"
+      },
+      "youtube": {
+        "id": "MlQmolPNHGQ",
+        "url": "https://youtube.com/shorts/MlQmolPNHGQ",
+        "pinned": true,
+        "related": "yZ-SbuaYva0",
+        "note": "script timed out after publish; finished by agent"
+      }
+    },
+    "3": {
+      "youtube": {
+        "id": "IFoxl5ZCGF4",
+        "url": "https://youtube.com/shorts/IFoxl5ZCGF4",
+        "pinned": true,
+        "related": "yZ-SbuaYva0",
+        "at": "2026-12-04T20:43:46"
+      },
+      "tiktok": {
+        "ok": true,
+        "at": "2026-12-04T20:44:17"
+      },
+      "reel": {
+        "ok": true,
+        "at": "2026-12-04T20:45:29"
+      },
+      "story": {
+        "ok": true,
+        "at": "2026-12-04T20:45:52"
+      }
+    },
+    "4": {
+      "youtube": {
+        "id": "TkPFioNyiVU",
+        "url": "https://youtube.com/shorts/TkPFioNyiVU",
+        "pinned": true,
+        "related": "yZ-SbuaYva0",
+        "at": "2026-12-05T20:35:25"
+      },
+      "reel": {
+        "ok": true,
+        "at": "2026-12-05T20:37:35"
+      },
+      "story": {
+        "ok": true,
+        "at": "2026-12-05T20:38:02"
+      },
+      "tiktok": {
+        "ok": true,
+        "at": "2026-12-05T20:39:27"
+      }
+    }
+  },
+  "active_run": {
+    "status": "idle",
+    "day": 5,
+    "date": "2026-12-06",
+    "dry_run": false,
+    "started_at": null,
+    "finished_at": null,
+    "current_platform": null,
+    "message": "Gün 5 paylaşımı 20:30 TR için hazır",
+    "platforms": {}
+  },
+  "logs": [
+    {
+      "at": "04:51:07",
+      "level": "info",
+      "text": "Gün 5 (DiceMergeAd_BombySir_Basari.mp4) 20:30 TR için hazırlandı."
+    }
+  ]
+}

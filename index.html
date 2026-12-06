@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#090b12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Yayın Takip" />
+  <title>Dice Merge · Yayın Takip</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon-192.png" alt="Dice Merge" class="brand-icon" />
+        <div>
+          <div class="brand-title">Dice Merge</div>
+          <div class="brand-sub">14 Günlük Yayın Takibi</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div id="pcBadge" class="pc-badge" title="PC son güncelleme">
+          <span class="dot"></span>
+          <span id="pcBadgeText">Bağlanıyor...</span>
+        </div>
+        <button id="refreshBtn" class="icon-btn" aria-label="Yenile" title="Durumu yenile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Install PWA Banner (shown on Android Chrome when installable) -->
+    <div id="installBanner" class="install-banner hidden">
+      <div class="install-info">
+        <strong>Ana Ekrana Ekle</strong>
+        <span>Tek dokunuşla Android uygulaması gibi aç</span>
+      </div>
+      <button id="installBtn" class="btn-gold">Yükle</button>
+    </div>
+
+    <!-- Live Running Alert Banner -->
+    <div id="liveBanner" class="live-banner hidden">
+      <span class="pulse-ring"></span>
+      <div class="live-banner-text">
+        <strong id="liveBannerTitle">Canlı Paylaşım Sürüyor</strong>
+        <span id="liveBannerStep">Hazırlanıyor...</span>
+      </div>
+      <span id="liveBannerPct" class="mono-pill">%0</span>
+    </div>
+
+    <!-- Day Switcher Strip -->
+    <section class="day-strip-wrap">
+      <div class="day-strip-head">
+        <span id="overallSummary" class="muted-label">4 / 14 gün tamamlandı</span>
+        <button id="goTodayBtn" class="link-btn hidden">Bugüne Dön</button>
+      </div>
+      <div id="dayStrip" class="day-strip" role="tablist" aria-label="14 günlük takvim"></div>
+    </section>
+
+    <!-- Hero Card: Centered 9:16 Video Thumbnail + Countdown (matches sketch!) -->
+    <section class="hero-card">
+      <div class="hero-top-row">
+        <span id="heroDayPill" class="day-pill">GÜN 5 · 6 ARA</span>
+        <span id="heroStatusBadge" class="status-badge pending">BEKLİYOR</span>
+      </div>
+
+      <div class="thumb-stage">
+        <button id="thumbCard" class="thumb-frame" type="button" aria-label="Video önizleme detayları">
+          <img id="heroThumb" src="" alt="Günün videosu" />
+          <div class="thumb-scrim"></div>
+          <div class="thumb-meta-top">
+            <span id="heroDuration" class="glass-chip">0:26</span>
+            <span id="heroSize" class="glass-chip">23.1 MB</span>
+          </div>
+          <div class="thumb-meta-bottom">
+            <div id="heroTitle" class="hero-video-title">Yükleniyor...</div>
+            <div id="heroFile" class="hero-video-file">...</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Countdown & Schedule Box -->
+      <div id="countdownBox" class="countdown-box">
+        <div class="countdown-left">
+          <span id="countdownLabel" class="countdown-label">PAYLAŞIMA KALAN SÜRE · 20:30 TR</span>
+          <div id="countdownValue" class="countdown-value">--:--:--</div>
+        </div>
+        <div class="countdown-right">
+          <div id="dayRatio" class="ratio-big">0/4</div>
+          <div class="ratio-sub">tamamlandı</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Platform Status & Progress Bars (Instagram, TikTok, YouTube Shorts) -->
+    <section class="platforms-card" aria-label="Platform durumları">
+      <!-- Instagram -->
+      <div id="row-instagram" class="plat-row">
+        <div class="plat-icon ig-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+            <circle cx="12" cy="12" r="4.3" />
+            <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <div class="plat-body">
+          <div class="plat-head">
+            <span class="plat-name">Instagram</span>
+            <span id="ig-state" class="plat-state">Bekliyor</span>
+          </div>
+          <div class="progress-track">
+            <div id="ig-bar" class="progress-fill ig-fill" style="width: 0%"></div>
+          </div>
+          <div id="ig-sub" class="plat-sub">Reels + Story</div>
+          <div id="ig-chips" class="sub-chips"></div>
+          <div id="ig-error" class="plat-error hidden"></div>
+        </div>
+      </div>
+
+      <!-- TikTok -->
+      <div id="row-tiktok" class="plat-row">
+        <div class="plat-icon tt-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" />
+          </svg>
+        </div>
+        <div class="plat-body">
+          <div class="plat-head">
+            <span class="plat-name">TikTok</span>
+            <span id="tt-state" class="plat-state">Bekliyor</span>
+          </div>
+          <div class="progress-track">
+            <div id="tt-bar" class="progress-fill tt-fill" style="width: 0%"></div>
+          </div>
+          <div id="tt-sub" class="plat-sub">20:30 TR bekleniyor</div>
+          <div id="tt-error" class="plat-error hidden"></div>
+        </div>
+      </div>
+
+      <!-- YouTube Shorts -->
+      <div id="row-youtube" class="plat-row">
+        <div class="plat-icon yt-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+          </svg>
+        </div>
+        <div class="plat-body">
+          <div class="plat-head">
+            <span class="plat-name">YouTube Shorts</span>
+            <span id="yt-state" class="plat-state">Bekliyor</span>
+          </div>
+          <div class="progress-track">
+            <div id="yt-bar" class="progress-fill yt-fill" style="width: 0%"></div>
+          </div>
+          <div id="yt-sub" class="plat-sub">20:30 TR bekleniyor</div>
+          <div id="yt-chips" class="sub-chips"></div>
+          <div id="yt-error" class="plat-error hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Day Content Preview Tabs (Captions, Story Image, Feed/Carousel) -->
+    <section class="panel-card">
+      <div class="panel-header">
+        <h2>Bu Gün Neler Paylaşılacak?</h2>
+        <span id="dayHeaderNote" class="panel-note"></span>
+      </div>
+
+      <div class="seg-tabs" role="tablist">
+        <button class="seg-tab active" data-tab="youtube" type="button">YouTube</button>
+        <button class="seg-tab" data-tab="tiktok" type="button">TikTok</button>
+        <button class="seg-tab" data-tab="reel" type="button">IG Reels</button>
+        <button class="seg-tab" data-tab="extra" id="extraTabBtn" type="button">Story / Feed</button>
+      </div>
+
+      <div id="tabContent" class="tab-content"></div>
+    </section>
+
+    <!-- Live PC Activity Log -->
+    <section class="panel-card">
+      <div class="panel-header">
+        <h2>Canlı İşlem Günlüğü</h2>
+        <span id="lastSyncText" class="panel-note">Henüz senkron yok</span>
+      </div>
+      <div id="logList" class="log-list">
+        <div class="empty-note">Bilgisayardan işlem kaydı bekleniyor...</div>
+      </div>
+    </section>
+
+    <!-- Campaign Footer Progress -->
+    <footer class="campaign-footer">
+      <div class="campaign-row">
+        <span>14 Günlük Lansman İlerlemesi</span>
+        <strong id="campaignPct">%0</strong>
+      </div>
+      <div class="progress-track thin">
+        <div id="campaignBar" class="progress-fill gold-fill" style="width: 0%"></div>
+      </div>
+      <div class="footer-meta">
+        <span>EmberWick Games · Otomatik GitHub Senkronu</span>
+        <span id="pollInfo">Canlı takip aktif</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal for Thumbnails / Story / Feed -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-card">
+      <button id="lightboxClose" class="lightbox-close" aria-label="Kapat">&times;</button>
+      <img id="lightboxImg" src="" alt="Önizleme" />
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
