@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T22:12:31+03:00",
-  "pc_heartbeat_at": "2026-12-06T22:12:31+03:00",
+  "updated_at": "2026-12-07T18:13:26+03:00",
+  "pc_heartbeat_at": "2026-12-07T18:13:26+03:00",
   "schedule_time_tr": "20:30",
   "next_scheduled": {
     "day": 6,
@@ -225,39 +225,129 @@
       "at": "22:12:31",
       "level": "info",
       "text": "Plan ve durum senkronize edildi."
+    },
+    {
+      "at": "22:39:37",
+      "level": "info",
+      "text": "İstatistikler güncellendi: 2998 toplam izlenme"
+    },
+    {
+      "at": "23:09:41",
+      "level": "info",
+      "text": "İstatistikler güncellendi: 3050 toplam izlenme"
+    },
+    {
+      "at": "23:39:42",
+      "level": "info",
+      "text": "İstatistikler güncellendi: 3093 toplam izlenme"
+    },
+    {
+      "at": "00:09:41",
+      "level": "info",
+      "text": "İstatistikler güncellendi: 3137 toplam izlenme"
+    },
+    {
+      "at": "00:39:48",
+      "level": "info",
+      "text": "İstatistikler güncellendi: 3156 toplam izlenme"
+    },
+    {
+      "at": "01:09:40",
+      "level": "info",
+      "text": "İstatistikler güncellendi: 3172 toplam izlenme"
+    },
+    {
+      "at": "02:26:36",
+      "level": "info",
+      "text": "İstatistikler güncellendi: 3249 toplam izlenme"
+    },
+    {
+      "at": "02:56:41",
+      "level": "info",
+      "text": "İstatistikler güncellendi: 3254 toplam izlenme"
+    },
+    {
+      "at": "03:26:35",
+      "level": "info",
+      "text": "İstatistikler güncellendi: 3259 toplam izlenme"
+    },
+    {
+      "at": "03:56:32",
+      "level": "info",
+      "text": "İstatistikler güncellendi: 3264 toplam izlenme"
+    },
+    {
+      "at": "04:26:55",
+      "level": "info",
+      "text": "İstatistikler güncellendi: 3279 toplam izlenme"
+    },
+    {
+      "at": "04:56:39",
+      "level": "info",
+      "text": "İstatistikler güncellendi: 3309 toplam izlenme"
+    },
+    {
+      "at": "05:26:34",
+      "level": "info",
+      "text": "İstatistikler güncellendi: 3309 toplam izlenme"
+    },
+    {
+      "at": "05:56:34",
+      "level": "info",
+      "text": "İstatistikler güncellendi: 3323 toplam izlenme"
+    },
+    {
+      "at": "06:26:31",
+      "level": "info",
+      "text": "İstatistikler güncellendi: 3323 toplam izlenme"
+    },
+    {
+      "at": "06:56:36",
+      "level": "info",
+      "text": "İstatistikler güncellendi: 3324 toplam izlenme"
+    },
+    {
+      "at": "18:06:52",
+      "level": "info",
+      "text": "İstatistikler güncellendi: 3887 toplam izlenme"
+    },
+    {
+      "at": "18:13:26",
+      "level": "info",
+      "text": "Gün 6 (DiceMergeAd_DocYalnizNoel_Basari.mp4) 20:30 TR için hazırlandı."
     }
   ],
   "metrics": {
-    "updated_at": "2026-12-06T22:08:41+03:00",
+    "updated_at": "2026-12-07T18:06:51+03:00",
     "account": {
       "instagram_followers": 8
     },
     "totals": {
-      "views": 2927,
-      "likes": 32,
-      "comments": 6,
+      "views": 3887,
+      "likes": 33,
+      "comments": 23,
       "by_platform": {
         "youtube": {
-          "views": 1851,
-          "likes": 13,
+          "views": 2571,
+          "likes": 29,
           "comments": 5
         },
         "tiktok": {
-          "views": 516,
+          "views": 592,
           "likes": 4,
           "comments": 0
         },
         "instagram": {
-          "views": 560,
-          "likes": 15,
-          "comments": 1
+          "views": 724,
+          "likes": 0,
+          "comments": 18
         }
       }
     },
     "days": {
       "1": {
         "youtube": {
-          "views": 71,
+          "views": 72,
           "likes": 2,
           "comments": 1,
           "url": "https://www.youtube.com/shorts/FdaJLhvLBhY"
@@ -271,16 +361,16 @@
           "code": "DgdPmbvBP6w",
           "url": "https://www.instagram.com/emberwickgames/reel/DgdPmbvBP6w/",
           "views": 173,
-          "likes": 7,
-          "comments": 1
+          "likes": 0,
+          "comments": 7
         },
-        "total_views": 406,
-        "total_likes": 9,
-        "total_comments": 2
+        "total_views": 407,
+        "total_likes": 2,
+        "total_comments": 8
       },
       "2": {
         "youtube": {
-          "views": 282,
+          "views": 284,
           "likes": 0,
           "comments": 1,
           "url": "https://www.youtube.com/shorts/MlQmolPNHGQ"
@@ -294,16 +384,16 @@
           "code": "Dgfr-xIO4FS",
           "url": "https://www.instagram.com/emberwickgames/reel/Dgfr-xIO4FS/",
           "views": 121,
-          "likes": 2,
-          "comments": 0
+          "likes": 0,
+          "comments": 2
         },
-        "total_views": 538,
-        "total_likes": 3,
-        "total_comments": 1
+        "total_views": 540,
+        "total_likes": 1,
+        "total_comments": 3
       },
       "3": {
         "youtube": {
-          "views": 1112,
+          "views": 1113,
           "likes": 9,
           "comments": 1,
           "url": "https://www.youtube.com/shorts/IFoxl5ZCGF4"
@@ -317,16 +407,16 @@
           "code": "DgiRVnCtDk8",
           "url": "https://www.instagram.com/emberwickgames/reel/DgiRVnCtDk8/",
           "views": 114,
-          "likes": 4,
-          "comments": 0
+          "likes": 0,
+          "comments": 5
         },
-        "total_views": 1341,
-        "total_likes": 14,
-        "total_comments": 1
+        "total_views": 1342,
+        "total_likes": 10,
+        "total_comments": 6
       },
       "4": {
         "youtube": {
-          "views": 257,
+          "views": 258,
           "likes": 2,
           "comments": 1,
           "url": "https://www.youtube.com/shorts/TkPFioNyiVU"
@@ -340,35 +430,35 @@
           "code": "Dgk1Kg_BsJY",
           "url": "https://www.instagram.com/emberwickgames/reel/Dgk1Kg_BsJY/",
           "views": 143,
-          "likes": 2,
-          "comments": 0
+          "likes": 0,
+          "comments": 2
         },
-        "total_views": 491,
-        "total_likes": 6,
-        "total_comments": 1
+        "total_views": 492,
+        "total_likes": 4,
+        "total_comments": 3
       },
       "5": {
         "youtube": {
-          "views": 129,
-          "likes": 0,
+          "views": 844,
+          "likes": 16,
           "comments": 1,
           "url": "https://www.youtube.com/shorts/jrBmryA2pfY"
         },
         "tiktok": {
-          "views": 13,
+          "views": 89,
           "likes": 0,
           "comments": 0
         },
         "instagram": {
           "code": "DgnZxw6BNu9",
           "url": "https://www.instagram.com/emberwickgames/reel/DgnZxw6BNu9/",
-          "views": 9,
+          "views": 173,
           "likes": 0,
-          "comments": 0
+          "comments": 2
         },
-        "total_views": 151,
-        "total_likes": 0,
-        "total_comments": 1
+        "total_views": 1106,
+        "total_likes": 16,
+        "total_comments": 3
       }
     }
   }
