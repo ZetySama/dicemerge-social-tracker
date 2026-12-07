@@ -1,4 +1,4 @@
-const CACHE_NAME = "dm-social-tracker-v3";
+const CACHE_NAME = "dm-social-tracker-v4";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -24,11 +24,15 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
-  // Always hit network directly for GitHub API / live status
-  if (url.hostname === "api.github.com" || url.pathname.endsWith("live_fallback.json")) {
+  // Always bypass SW cache for GitHub API, plan.json, live_fallback.json, and updated thumbs
+  if (
+    url.hostname === "api.github.com" ||
+    url.pathname.includes("/data/") ||
+    url.pathname.includes("/thumbs/")
+  ) {
     return;
   }
-  // Network-first for app shell & plan.json so GitHub pushes show up immediately
+  // Network-first for app shell so GitHub pushes show up immediately
   event.respondWith(
     fetch(event.request)
       .then((resp) => {

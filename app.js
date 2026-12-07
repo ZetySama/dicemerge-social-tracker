@@ -68,6 +68,12 @@
     showToast._t = setTimeout(() => el.classList.add("hidden"), 2000);
   }
 
+  function thumbUrl(rel) {
+    if (!rel) return "";
+    const v = (plan && plan.generated_at) ? encodeURIComponent(plan.generated_at) : "1";
+    return `${rel}?v=${v}`;
+  }
+
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
   }
@@ -285,7 +291,7 @@
     else if (sum.overall === "partial") { sb.classList.add("running"); sb.textContent = "KISMİ"; }
     else { sb.classList.add("pending"); sb.textContent = "BEKLİYOR"; }
 
-    $("heroThumb").src = d.video_thumb || "";
+    $("heroThumb").src = thumbUrl(d.video_thumb);
     $("heroDuration").textContent = formatDuration(d.duration_sec);
     $("heroSize").textContent = `${d.size_mb || 0} MB`;
     $("heroTitle").textContent = (d.youtube && d.youtube.title) || d.video_name || `Gün ${d.day}`;
@@ -300,7 +306,7 @@
     }
 
     $("thumbCard").onclick = () => openLightbox(
-      d.video_thumb,
+      thumbUrl(d.video_thumb),
       `Gün ${d.day} (${formatShortDate(d.date)}) · ${d.video_name}\n${(d.youtube && d.youtube.title) || ""}`
     );
 
@@ -575,7 +581,7 @@
       card.className = `lb-card${isBest ? " top1" : ""}`;
       card.innerHTML = `
         <div class="lb-thumb-wrap">
-          <img src="${dayObj.video_thumb || ""}" alt="Gün ${dayObj.day}" />
+          <img src="${thumbUrl(dayObj.video_thumb)}" alt="Gün ${dayObj.day}" />
           <span class="lb-rank">${statsSort === "views" ? (idx === 0 ? "🏆 #1" : `#${idx + 1}`) : `G${dayObj.day}`}</span>
         </div>
         <div class="lb-body">
@@ -724,7 +730,21 @@
     if (activeView === "stats") renderStatsView();
   }
 
+  async function fetchPlan() {
+    try {
+      const resp = await fetch(`data/plan.json?v=${Date.now()}`, { cache: "no-store" });
+      if (resp.ok) {
+        plan = await resp.json();
+        return true;
+      }
+    } catch {}
+    return false;
+  }
+
   async function fetchLive(manual = false) {
+    if (manual) {
+      await fetchPlan();
+    }
     if (!plan || !plan.gist_id) return;
     const btn = $("refreshBtn");
     if (manual) btn.classList.add("spinning");
@@ -733,7 +753,7 @@
       if (lastEtag && !manual) headers["If-None-Match"] = lastEtag;
       const resp = await fetch(`https://api.github.com/gists/${plan.gist_id}`, { headers, cache: "no-store" });
       if (resp.status === 304) {
-        renderHeaderStatus();
+        renderAll();
       } else if (resp.ok) {
         lastEtag = resp.headers.get("ETag") || lastEtag;
         const data = await resp.json();
@@ -742,7 +762,7 @@
           live = JSON.parse(content);
           renderAll();
         }
-        if (manual) showToast("Durum & izlenmeler güncellendi ✓");
+        if (manual) showToast("Plan, durum & izlenmeler güncellendi ✓");
       }
     } catch {
       if (manual) showToast("Bağlantı hatası");
@@ -811,8 +831,11 @@
       });
     });
 
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) fetchLive(false);
+    document.addEventListener("visibilitychange", async () => {
+      if (!document.hidden) {
+        await fetchPlan();
+        fetchLive(false);
+      }
     });
 
     const [planResp, fallbackResp] = await Promise.all([
