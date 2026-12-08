@@ -1,31 +1,31 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T18:13:26+03:00",
-  "pc_heartbeat_at": "2026-12-07T18:13:26+03:00",
+  "updated_at": "2026-12-08T22:01:13+03:00",
+  "pc_heartbeat_at": "2026-12-08T22:01:13+03:00",
   "schedule_time_tr": "20:30",
   "next_scheduled": {
-    "day": 6,
-    "date": "2026-12-07",
-    "at": "2026-12-07T20:30:00+03:00"
+    "day": 8,
+    "date": "2026-12-09",
+    "at": "2026-12-09T20:30:00+03:00"
   },
   "active_run": {
     "status": "done",
-    "day": 5,
-    "date": "2026-12-06",
+    "day": 7,
+    "date": "2026-12-08",
     "dry_run": false,
-    "started_at": "2026-12-06T20:30:37+03:00",
-    "finished_at": "2026-12-06T20:36:14+03:00",
+    "started_at": "2026-12-08T20:30:03+03:00",
+    "finished_at": "2026-12-08T20:35:22+03:00",
     "current_platform": null,
-    "message": "Gün 5 tüm platformlarda paylaşıldı!",
+    "message": "Gün 7 tüm platformlarda paylaşıldı!",
     "platforms": {
       "youtube": {
         "status": "done",
         "progress": 100,
         "step": "Paylaşıldı · Yorum sabit · İlgili video bağlı",
-        "url": "https://youtube.com/shorts/jrBmryA2pfY",
+        "url": "https://youtube.com/shorts/8J9LDE4cszY",
         "error": null,
-        "at": "2026-12-06T20:33:01+03:00",
-        "id": "jrBmryA2pfY",
+        "at": "2026-12-08T20:32:00+03:00",
+        "id": "8J9LDE4cszY",
         "pinned": true,
         "related": true
       },
@@ -35,7 +35,7 @@
         "step": "Paylaşıldı",
         "url": null,
         "error": null,
-        "at": "2026-12-06T20:34:04+03:00"
+        "at": "2026-12-08T20:32:58+03:00"
       },
       "reel": {
         "status": "done",
@@ -43,15 +43,15 @@
         "step": "Paylaşıldı",
         "url": null,
         "error": null,
-        "at": "2026-12-06T20:35:39+03:00"
+        "at": "2026-12-08T20:34:20+03:00"
       },
-      "story": {
+      "feed": {
         "status": "done",
         "progress": 100,
         "step": "Paylaşıldı",
         "url": null,
         "error": null,
-        "at": "2026-12-06T20:36:12+03:00"
+        "at": "2026-12-08T20:35:20+03:00"
       }
     }
   },
@@ -158,196 +158,83 @@
         "ok": true,
         "at": "2026-12-06T20:36:12"
       }
+    },
+    "6": {
+      "youtube": {
+        "id": "uTgNzQMDuAY",
+        "url": "https://youtube.com/shorts/uTgNzQMDuAY",
+        "pinned": true,
+        "related": "yZ-SbuaYva0",
+        "at": "2026-12-07T20:40:39"
+      },
+      "tiktok": {
+        "ok": true,
+        "at": "2026-12-07T20:41:24"
+      },
+      "reel": {
+        "ok": true,
+        "url": "https://www.instagram.com/emberwickgames/reel/Dgp_ZVuMy7j/",
+        "at": "2026-12-07T20:42:46"
+      },
+      "story": {
+        "ok": true,
+        "at": "2026-12-07T20:43:17"
+      }
+    },
+    "7": {
+      "youtube": {
+        "id": "8J9LDE4cszY",
+        "url": "https://youtube.com/shorts/8J9LDE4cszY",
+        "pinned": true,
+        "related": "yZ-SbuaYva0",
+        "at": "2026-12-08T20:32:00"
+      },
+      "tiktok": {
+        "ok": true,
+        "at": "2026-12-08T20:32:58"
+      },
+      "reel": {
+        "ok": true,
+        "url": "https://www.instagram.com/emberwickgames/reel/DgsjOELOAPq/",
+        "at": "2026-12-08T20:34:20"
+      },
+      "feed": {
+        "ok": true,
+        "at": "2026-12-08T20:35:20"
+      }
     }
   },
-  "logs": [
-    {
-      "at": "20:30:37",
-      "level": "info",
-      "text": "Gün 5 canlı paylaşım başladı (feed, reel, story, tiktok, youtube)"
-    },
-    {
-      "at": "20:30:45",
-      "level": "info",
-      "text": "youtube: Sayfa açılıyor..."
-    },
-    {
-      "at": "20:33:01",
-      "level": "ok",
-      "text": "youtube: Paylaşıldı (https://youtube.com/shorts/jrBmryA2pfY)"
-    },
-    {
-      "at": "20:33:02",
-      "level": "info",
-      "text": "tiktok: Sayfa açılıyor..."
-    },
-    {
-      "at": "20:34:04",
-      "level": "ok",
-      "text": "tiktok: Paylaşıldı"
-    },
-    {
-      "at": "20:34:05",
-      "level": "info",
-      "text": "reel: Sayfa açılıyor..."
-    },
-    {
-      "at": "20:35:39",
-      "level": "ok",
-      "text": "reel: Paylaşıldı"
-    },
-    {
-      "at": "20:35:41",
-      "level": "info",
-      "text": "story: Story hazırlanıyor..."
-    },
-    {
-      "at": "20:36:12",
-      "level": "ok",
-      "text": "story: Paylaşıldı"
-    },
-    {
-      "at": "20:36:14",
-      "level": "ok",
-      "text": "Gün 5 tüm platformlarda paylaşıldı!"
-    },
-    {
-      "at": "20:37:20",
-      "level": "ok",
-      "text": "YouTube İlgili video bağlandı (jrBmryA2pfY → yZ-SbuaYva0)"
-    },
-    {
-      "at": "22:08:42",
-      "level": "info",
-      "text": "İstatistikler güncellendi: 2927 toplam izlenme"
-    },
-    {
-      "at": "22:12:31",
-      "level": "info",
-      "text": "Plan ve durum senkronize edildi."
-    },
-    {
-      "at": "22:39:37",
-      "level": "info",
-      "text": "İstatistikler güncellendi: 2998 toplam izlenme"
-    },
-    {
-      "at": "23:09:41",
-      "level": "info",
-      "text": "İstatistikler güncellendi: 3050 toplam izlenme"
-    },
-    {
-      "at": "23:39:42",
-      "level": "info",
-      "text": "İstatistikler güncellendi: 3093 toplam izlenme"
-    },
-    {
-      "at": "00:09:41",
-      "level": "info",
-      "text": "İstatistikler güncellendi: 3137 toplam izlenme"
-    },
-    {
-      "at": "00:39:48",
-      "level": "info",
-      "text": "İstatistikler güncellendi: 3156 toplam izlenme"
-    },
-    {
-      "at": "01:09:40",
-      "level": "info",
-      "text": "İstatistikler güncellendi: 3172 toplam izlenme"
-    },
-    {
-      "at": "02:26:36",
-      "level": "info",
-      "text": "İstatistikler güncellendi: 3249 toplam izlenme"
-    },
-    {
-      "at": "02:56:41",
-      "level": "info",
-      "text": "İstatistikler güncellendi: 3254 toplam izlenme"
-    },
-    {
-      "at": "03:26:35",
-      "level": "info",
-      "text": "İstatistikler güncellendi: 3259 toplam izlenme"
-    },
-    {
-      "at": "03:56:32",
-      "level": "info",
-      "text": "İstatistikler güncellendi: 3264 toplam izlenme"
-    },
-    {
-      "at": "04:26:55",
-      "level": "info",
-      "text": "İstatistikler güncellendi: 3279 toplam izlenme"
-    },
-    {
-      "at": "04:56:39",
-      "level": "info",
-      "text": "İstatistikler güncellendi: 3309 toplam izlenme"
-    },
-    {
-      "at": "05:26:34",
-      "level": "info",
-      "text": "İstatistikler güncellendi: 3309 toplam izlenme"
-    },
-    {
-      "at": "05:56:34",
-      "level": "info",
-      "text": "İstatistikler güncellendi: 3323 toplam izlenme"
-    },
-    {
-      "at": "06:26:31",
-      "level": "info",
-      "text": "İstatistikler güncellendi: 3323 toplam izlenme"
-    },
-    {
-      "at": "06:56:36",
-      "level": "info",
-      "text": "İstatistikler güncellendi: 3324 toplam izlenme"
-    },
-    {
-      "at": "18:06:52",
-      "level": "info",
-      "text": "İstatistikler güncellendi: 3887 toplam izlenme"
-    },
-    {
-      "at": "18:13:26",
-      "level": "info",
-      "text": "Gün 6 (DiceMergeAd_DocYalnizNoel_Basari.mp4) 20:30 TR için hazırlandı."
-    }
-  ],
   "metrics": {
-    "updated_at": "2026-12-07T18:06:51+03:00",
+    "updated_at": "2026-12-08T21:56:35+03:00",
     "account": {
       "instagram_followers": 8
     },
     "totals": {
-      "views": 3887,
-      "likes": 33,
-      "comments": 23,
+      "views": 5407,
+      "likes": 57,
+      "comments": 8,
       "by_platform": {
         "youtube": {
-          "views": 2571,
-          "likes": 29,
-          "comments": 5
+          "views": 3857,
+          "likes": 30,
+          "comments": 7
         },
         "tiktok": {
-          "views": 592,
-          "likes": 4,
+          "views": 667,
+          "likes": 7,
           "comments": 0
         },
         "instagram": {
-          "views": 724,
-          "likes": 0,
-          "comments": 18
+          "views": 883,
+          "likes": 20,
+          "comments": 1
         }
       }
     },
     "days": {
       "1": {
         "youtube": {
-          "views": 72,
+          "views": 73,
           "likes": 2,
           "comments": 1,
           "url": "https://www.youtube.com/shorts/FdaJLhvLBhY"
@@ -361,12 +248,12 @@
           "code": "DgdPmbvBP6w",
           "url": "https://www.instagram.com/emberwickgames/reel/DgdPmbvBP6w/",
           "views": 173,
-          "likes": 0,
-          "comments": 7
+          "likes": 7,
+          "comments": 1
         },
-        "total_views": 407,
-        "total_likes": 2,
-        "total_comments": 8
+        "total_views": 408,
+        "total_likes": 9,
+        "total_comments": 2
       },
       "2": {
         "youtube": {
@@ -384,12 +271,12 @@
           "code": "Dgfr-xIO4FS",
           "url": "https://www.instagram.com/emberwickgames/reel/Dgfr-xIO4FS/",
           "views": 121,
-          "likes": 0,
-          "comments": 2
+          "likes": 2,
+          "comments": 0
         },
         "total_views": 540,
-        "total_likes": 1,
-        "total_comments": 3
+        "total_likes": 3,
+        "total_comments": 1
       },
       "3": {
         "youtube": {
@@ -407,16 +294,16 @@
           "code": "DgiRVnCtDk8",
           "url": "https://www.instagram.com/emberwickgames/reel/DgiRVnCtDk8/",
           "views": 114,
-          "likes": 0,
-          "comments": 5
+          "likes": 5,
+          "comments": 0
         },
         "total_views": 1342,
-        "total_likes": 10,
-        "total_comments": 6
+        "total_likes": 15,
+        "total_comments": 1
       },
       "4": {
         "youtube": {
-          "views": 258,
+          "views": 260,
           "likes": 2,
           "comments": 1,
           "url": "https://www.youtube.com/shorts/TkPFioNyiVU"
@@ -430,17 +317,17 @@
           "code": "Dgk1Kg_BsJY",
           "url": "https://www.instagram.com/emberwickgames/reel/Dgk1Kg_BsJY/",
           "views": 143,
-          "likes": 0,
-          "comments": 2
+          "likes": 2,
+          "comments": 0
         },
-        "total_views": 492,
-        "total_likes": 4,
-        "total_comments": 3
+        "total_views": 494,
+        "total_likes": 6,
+        "total_comments": 1
       },
       "5": {
         "youtube": {
-          "views": 844,
-          "likes": 16,
+          "views": 1537,
+          "likes": 15,
           "comments": 1,
           "url": "https://www.youtube.com/shorts/jrBmryA2pfY"
         },
@@ -452,14 +339,147 @@
         "instagram": {
           "code": "DgnZxw6BNu9",
           "url": "https://www.instagram.com/emberwickgames/reel/DgnZxw6BNu9/",
-          "views": 173,
-          "likes": 0,
-          "comments": 2
+          "views": 180,
+          "likes": 2,
+          "comments": 0
         },
-        "total_views": 1106,
-        "total_likes": 16,
-        "total_comments": 3
+        "total_views": 1806,
+        "total_likes": 17,
+        "total_comments": 1
+      },
+      "6": {
+        "youtube": {
+          "views": 285,
+          "likes": 1,
+          "comments": 1,
+          "url": "https://www.youtube.com/shorts/uTgNzQMDuAY"
+        },
+        "tiktok": {
+          "views": 64,
+          "likes": 3,
+          "comments": 0
+        },
+        "instagram": {
+          "code": "Dgp_ZVuMy7j",
+          "url": "https://www.instagram.com/emberwickgames/reel/Dgp_ZVuMy7j/",
+          "views": 145,
+          "likes": 2,
+          "comments": 0
+        },
+        "total_views": 494,
+        "total_likes": 6,
+        "total_comments": 1
+      },
+      "7": {
+        "youtube": {
+          "views": 305,
+          "likes": 1,
+          "comments": 1,
+          "url": "https://www.youtube.com/shorts/8J9LDE4cszY"
+        },
+        "tiktok": {
+          "views": 11,
+          "likes": 0,
+          "comments": 0
+        },
+        "instagram": {
+          "code": "DgsjOELOAPq",
+          "url": "https://www.instagram.com/emberwickgames/reel/DgsjOELOAPq/",
+          "views": 7,
+          "likes": 0,
+          "comments": 0
+        },
+        "total_views": 323,
+        "total_likes": 1,
+        "total_comments": 1
       }
     }
-  }
+  },
+  "logs": [
+    {
+      "at": "20:30:03",
+      "level": "info",
+      "text": "Gün 7 canlı paylaşım başladı (feed, reel, story, tiktok, youtube)"
+    },
+    {
+      "at": "20:30:05",
+      "level": "info",
+      "text": "youtube: Sayfa açılıyor..."
+    },
+    {
+      "at": "20:32:00",
+      "level": "ok",
+      "text": "youtube: Paylaşıldı (https://youtube.com/shorts/8J9LDE4cszY)"
+    },
+    {
+      "at": "20:32:02",
+      "level": "info",
+      "text": "tiktok: Sayfa açılıyor..."
+    },
+    {
+      "at": "20:32:58",
+      "level": "ok",
+      "text": "tiktok: Paylaşıldı"
+    },
+    {
+      "at": "20:33:00",
+      "level": "info",
+      "text": "reel: Sayfa açılıyor..."
+    },
+    {
+      "at": "20:34:20",
+      "level": "ok",
+      "text": "reel: Paylaşıldı"
+    },
+    {
+      "at": "20:34:22",
+      "level": "info",
+      "text": "feed: Sayfa açılıyor..."
+    },
+    {
+      "at": "20:35:20",
+      "level": "ok",
+      "text": "feed: Paylaşıldı"
+    },
+    {
+      "at": "20:35:22",
+      "level": "ok",
+      "text": "Gün 7 tüm platformlarda paylaşıldı!"
+    },
+    {
+      "at": "20:36:07",
+      "level": "ok",
+      "text": "YouTube İlgili video bağlandı (8J9LDE4cszY → yZ-SbuaYva0)"
+    },
+    {
+      "at": "20:36:10",
+      "level": "info",
+      "text": "Gün 7 otomatik olarak tüm platformlarda paylaşıldı!"
+    },
+    {
+      "at": "20:56:36",
+      "level": "info",
+      "text": "İstatistikler güncellendi: 5319 toplam izlenme"
+    },
+    {
+      "at": "21:05:39",
+      "level": "info",
+      "text": "İstatistikler güncellendi: 5391 toplam izlenme"
+    },
+    {
+      "at": "21:26:38",
+      "level": "info",
+      "text": "İstatistikler güncellendi: 5397 toplam izlenme"
+    },
+    {
+      "at": "21:56:36",
+      "level": "info",
+      "text": "İstatistikler güncellendi: 5407 toplam izlenme"
+    },
+    {
+      "at": "22:01:13",
+      "level": "info",
+      "text": "2. Hafta (Gün 8–14) v3 planı güncellendi: Bomby/Jinx Part 1-2 kurgusu, spam'siz TikTok, -14 LUFS ses."
+    }
+  ]
 }
